@@ -1,0 +1,53 @@
+name: pull-request-check
+
+on:
+  pull_request:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+env:
+  HUSKY: '0'
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+
+      - name: Check changed files
+        shell: bash
+        run: |
+          count=$(git diff -M --name-only HEAD^1 HEAD | wc -l)
+          if [ "$count" -ne 1 ]; then
+            echo "Pull requests must change exactly one file"
+            exit 1
+          fi
+
+      - uses: actions/setup-node@v7.2.0
+        with:
+          node-version-file: package.json
+
+      - uses: pnpm/action-setup@v6.1.1
+
+      - run: pnpm install --frozen-lockfile
+
+      - run: pnpm run check
+
+      - run: pnpm run format
+
+      - run: pnpm run lint
+
+      - name: check format status
+        run: |
+          status=$(git status --porcelain)
+          if [ -n "$status" ]; then
+            echo "Something wasn’t formatted properly"
+            git --no-pager diff
+            exit 1
+          fi
