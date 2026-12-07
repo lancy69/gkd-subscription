@@ -1,16 +1,16 @@
-# @gkd-kit/subscription
+# gkd-subscription
 
 Only launch-screen ad rules are enabled by default. Enable all other rules manually in GKD.
 
 To use this subscription, add the following URL in GKD:
 
 ```txt
-https://s.gkd.li/
+https://raw.githubusercontent.com/lancy69/gkd-subscription/main/dist/gkd.json5
 ```
 
-Current version: `v184`
+Current version: `v185`
 
-This subscription supports 602 apps and includes 1,354 rule groups.
+This subscription supports 610 apps and includes 1371 rule groups.
 
 See the [list of supported apps](./AppList.md).
 

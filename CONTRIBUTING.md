@@ -37,7 +37,7 @@ Android>=11 的无障碍可以自己截屏, 所以如果你的设备不满足 An
 
 </details>
 
-如果你没有电脑, 可以点击快照-分享-此时会分享一个zip文件, 截图和节点信息全在里面, 可以分享到某个云盘或者保存到本地, 然后在 [subscription/issues/new](https://github.com/gkd-kit/subscription/issues/new) 上传这个 zip 或者填写分享链接, 然后提出问题, 项目维护者会帮助你处理这个快照
+如果你没有电脑, 可以点击快照-分享-此时会分享一个zip文件, 截图和节点信息全在里面, 可以分享到某个云盘或者填写分享链接, 然后在 [Issues](https://github.com/lancy69/gkd-subscription/issues/new) 提出问题, 项目维护者会帮助你处理这个快照
 
 <details close>
   <summary>截图: 分享快照</summary>
@@ -116,7 +116,7 @@ Android>=11 的无障碍可以自己截屏, 所以如果你的设备不满足 An
 
 ## 编写订阅
 
-订阅规则各个属性作用可以查看 [types.ts](https://github.com/gkd-kit/subscription/blob/main/src/types.ts)
+订阅规则各个属性作用可以查看 [types.ts](./src/types.ts)
 
 打开浏览器设备连接页面-点击修改内存订阅, 输入如下内容, 然后点击确认
 

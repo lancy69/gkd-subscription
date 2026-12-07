@@ -3,16 +3,17 @@ import globalGroups from './globalGroups';
 import apps from './rawApps';
 import type { RawSubscription } from './types';
 
+const distUrl =
+  'https://raw.githubusercontent.com/lancy69/gkd-subscription/main/dist';
+
 const subsConfig: RawSubscription = {
   id: 0,
   version: 0,
-  name: '默认订阅',
-  author: 'lisonge',
-  supportUri: 'https://github.com/gkd-kit/subscription',
-  updateUrl:
-    'https://registry.npmmirror.com/@gkd-kit/subscription/latest/files',
-  checkUpdateUrl:
-    'https://registry.npmmirror.com/@gkd-kit/subscription/latest/files/dist/gkd.version.json',
+  name: 'Default Subscription',
+  author: 'lancy69',
+  supportUri: 'https://github.com/lancy69/gkd-subscription',
+  updateUrl: `${distUrl}/gkd.json5`,
+  checkUpdateUrl: `${distUrl}/gkd.version.json`,
   globalGroups,
   categories,
   apps,
